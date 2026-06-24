@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AI Flashcards</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f7f6; margin: 0; padding: 40px; }
+        .header { display: flex; justify-content: space-between; align-items: center; max-width: 900px; margin: 0 auto 30px auto; }
+        h1 { color: #333; margin: 0; }
+        .user-info { font-size: 16px; color: #555; }
+        .btn-logout { color: #dc3545; text-decoration: none; margin-left: 15px; font-weight: bold; }
+        .main-container { max-width: 900px; margin: 0 auto; }
+        .btn-create { background: #007bff; color: white; text-decoration: none; padding: 12px 25px; border-radius: 8px; font-weight: bold; display: inline-block; margin-bottom: 30px; box-shadow: 0 4px 10px rgba(0,123,255,0.2); }
+        .btn-create:hover { background: #0056b3; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+        .deck-card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-left: 5px solid #007bff; text-decoration: none; color: #333; transition: transform 0.2s; }
+        .deck-card:hover { transform: translateY(-5px); box-shadow: 0 6px 15px rgba(0,0,0,0.1); }
+        .deck-card h3 { margin: 0 0 10px 0; color: #222; }
+        .deck-card span { font-size: 13px; color: #888; }
+        .empty-state { text-align: center; background: white; padding: 40px; border-radius: 10px; color: #777; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>👋 Welcome, {{ user.username }}!</h1>
+        <div class="user-info">
+            <span>Logged in as <b>{{ user.email|default:user.username }}</b></span>
+            <a href="{% url 'logout' %}" class="btn-logout">Logout ➡</a>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <a href="{% url 'index' %}" class="btn-create">+ Create New AI Flashcard Deck</a>
+
+        <h2>Your Study Decks</h2>
+        {% if decks %}
+            <div class="grid">
+                {% for deck in decks %}
+                    <a href="{% url 'deck_detail' deck.id %}" class="deck-card">
+                        <h3>{{ deck.title }}</h3>
+                        <span>📅 {{ deck.created_at|date:"M d, Y" }}</span>
+                    </a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <p>Aapke paas abhi koi flashcard deck nahi hai. Upar diye gaye button par click karke pehla deck banayein!</p>
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>

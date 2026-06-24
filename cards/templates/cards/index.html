@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Flashcard Generator</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f7f6; margin: 0; padding: 40px; display: flex; justify-content: center; }
+        .container { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 600px; }
+        h1 { color: #333; margin-top: 0; }
+        label { font-weight: bold; display: block; margin-top: 15px; color: #555; }
+        input[type="text"], input[type="file"], textarea { width: 100%; padding: 12px; margin-top: 5px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 16px; }
+        textarea { height: 120px; resize: vertical; }
+        .or-divider { text-align: center; margin: 20px 0; font-weight: bold; color: #888; position: relative; }
+        .or-divider::before, .or-divider::after { content: ""; position: absolute; top: 50%; width: 45%; height: 1px; background: #ccc; }
+        .or-divider::before { left: 0; }
+        .or-divider::after { right: 0; }
+        button { background: #007bff; color: white; border: none; padding: 12px 20px; font-size: 16px; border-radius: 6px; cursor: pointer; width: 100%; margin-top: 20px; font-weight: bold; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="{% url 'dashboard' %}" style="text-decoration: none; color: #007bff; font-weight: bold; display: inline-block; margin-bottom: 15px;">⬅ Back to Dashboard</a>
+        <h1>✨ AI Flashcard Generator</h1>
+        <p>Apna notes paste karein YA direct PDF file upload karein!</p>
+        
+        <!-- FIX: Added enctype for file uploads -->
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <label for="title">Deck Title:</label>
+            <input type="text" id="title" name="title" placeholder="e.g., Physics Chapter 3, Java Tutorial" required>
+
+            <label for="pdf_file">Upload PDF File:</label>
+            <input type="file" id="pdf_file" name="pdf_file" accept=".pdf">
+
+            <div class="or-divider">OR</div>
+
+            <label for="user_text">Paste Text Directly:</label>
+            <textarea id="user_text" name="user_text" placeholder="Ya fir apna paragraph yahan paste karein..."></textarea>
+
+            <button type="submit">Generate Flashcards 🚀</button>
+        </form>
+    </div>
+</body>
+</html>
+
